@@ -1,540 +1,960 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="neo-cyber">
+<html lang="en" dir="ltr">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Feras Saad - Portfolio</title>
-  <style>
-    /* Neo-Cyberpunk Theme Variables */
-    html[data-theme="neo-cyber"] {
-      --bg: #09090B;
-      --bg-2: #0F0F14;
-      --card: #0B0B10;
-      --text: #E5E7EB;
-      --muted: #A3A7B0;
-      --border: #1F2430;
-      --accent: #22D3EE;
-      --accent-2: #818CF8;
-      --accent-3: #FB7185;
-      --surface: #0D0D13;
-      --code: #10131C;
-      --focus-ring: 0 0 0 3px rgba(34,211,238,.35);
-      --link: var(--accent-2);
-      --link-hover: #A5B4FC;
-      --btn-text-on-accent: #050608;
-    }
-
-    /* Reset */
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
-
-    html {
-      scroll-behavior: smooth;
-      background-color: var(--bg);
-      color: var(--text);
-      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-    }
-
-    body {
-      min-height: 100vh;
-      display: flex;
-      flex-direction: column;
-    }
-
-    a {
-      color: var(--link);
-      text-decoration: none;
-      transition: color 0.3s ease;
-    }
-
-    a:hover,
-    a:focus {
-      color: var(--link-hover);
-      outline: none;
-    }
-
-    /* Container */
-    .container {
-      max-width: 900px;
-      margin: 2rem auto 4rem;
-      padding: 0 1rem;
-      background: var(--card);
-      border-radius: 12px;
-      box-shadow: 0 8px 24px rgba(34, 211, 238, 0.3);
-      overflow: hidden;
-    }
-
-    /* Header */
-    header {
-      background: var(--bg-2);
-      color: var(--text);
-      padding: 3rem 1.5rem 4rem;
-      text-align: center;
-      position: relative;
-      border-radius: 12px 12px 0 0;
-      box-shadow: inset 0 -4px 8px rgba(34, 211, 238, 0.2);
-    }
-
-    header h1 {
-      font-size: 3rem;
-      font-weight: 900;
-      letter-spacing: 2px;
-      margin-bottom: 0.3rem;
-      text-shadow:
-        0 0 5px var(--accent),
-        0 0 10px var(--accent),
-        0 0 20px var(--accent-2),
-        0 0 30px var(--accent-2);
-    }
-
-    header p.subtitle {
-      font-size: 1.3rem;
-      font-weight: 600;
-      color: var(--muted);
-      margin-bottom: 0.8rem;
-      font-style: italic;
-      text-shadow: 0 0 5px var(--accent-2);
-    }
-
-    header p.link {
-      font-size: 1rem;
-      font-weight: 600;
-    }
-
-    header p.link a {
-      background: var(--accent);
-      color: var(--btn-text-on-accent);
-      padding: 0.4rem 1rem;
-      border-radius: 20px;
-      box-shadow:
-        0 0 8px var(--accent),
-        0 0 20px var(--accent-2);
-      transition: background 0.3s ease, box-shadow 0.3s ease;
-      display: inline-block;
-    }
-
-    header p.link a:hover {
-      background: var(--accent-2);
-      box-shadow:
-        0 0 12px var(--accent-2),
-        0 0 30px var(--accent-3);
-      color: var(--text);
-    }
-
-    /* Updated Navigation Styles */
-    nav {
-      width: 100%;
-      display: flex;
-      justify-content: space-around; /* spaces items evenly */
-      align-items: center;
-      background: var(--card); /* keep your theme */
-      box-shadow: 0 2px 8px rgba(34, 211, 238, 0.3);
-      position: sticky;
-      top: 0;
-      z-index: 100;
-      border-radius: 0; /* remove rounded edges for full stretch */
-      margin: 0;
-      left: 0;
-      right: 0;
-    }
-
-    nav a {
-      flex: 1; /* make each link expand equally */
-      text-align: center;
-      padding: 1rem;
-      color: #00BFFF; /* neon cyan color */
-      text-decoration: none;
-      transition: 0.3s;
-      font-weight: 700;
-      font-size: 1rem;
-      text-shadow:
-        0 0 5px #00BFFF,
-        0 0 10px #00BFFF;
-    }
-
-    nav a:hover,
-    nav a.active {
-      background: rgba(34, 211, 238, 0.2); /* hover glow */
-      color: white;
-      text-shadow:
-        0 0 10px white,
-        0 0 20px white;
-    }
-
-    /* Sections */
-    section {
-      padding: 2rem 1.5rem;
-      border-bottom: 1px solid var(--border);
-    }
-
-    section:last-child {
-      border-bottom: none;
-    }
-
-    h2 {
-      color: var(--accent);
-      font-size: 2rem;
-      margin-bottom: 1rem;
-      border-bottom: 3px solid var(--accent-2);
-      padding-bottom: 0.3rem;
-      font-weight: 800;
-      letter-spacing: 1px;
-      text-shadow: 0 0 8px var(--accent-2);
-    }
-
-    /* Summary */
-    #summary p {
-      margin-bottom: 1rem;
-      font-size: 1.1rem;
-      max-width: 700px;
-      margin-left: auto;
-      margin-right: auto;
-      color: var(--text);
-      text-shadow: 0 0 3px var(--bg-2);
-    }
-
-    /* Skills with animated bars */
-    .skills-list {
-      max-width: 700px;
-      margin: 0 auto;
-    }
-
-    .skill-item {
-      margin-bottom: 1rem;
-    }
-
-    .skill-name {
-      font-weight: 700;
-      margin-bottom: 0.3rem;
-      font-size: 1rem;
-      color: var(--accent);
-      text-shadow: 0 0 5px var(--accent-2);
-    }
-
-    .skill-bar {
-      background: var(--surface);
-      border-radius: 20px;
-      overflow: hidden;
-      height: 20px;
-      box-shadow: inset 0 2px 5px rgba(0,0,0,0.5);
-    }
-      #skills {
-  max-width: 700px;
-  margin: auto;
-  padding: 2rem;
-}
-
-.skill {
-  margin: 1rem 0;
-}
-
-.skill span {
-  display: block;
-  font-weight: bold;
-  color: #00BFFF; /* neon cyan */
-  margin-bottom: 5px;
-}
-
-.bar {
-  width: 100%;
-  background: rgba(255, 255, 255, 0.1);
-  border-radius: 8px;
-  overflow: hidden;
-  height: 20px;
-  box-shadow: 0 0 10px rgba(0, 191, 255, 0.3);
-}
-
-.fill {
-  height: 100%;
-  background: linear-gradient(90deg, #00BFFF, #0AFFFF);
-  box-shadow: 0 0 15px #00BFFF;
-  transition: width 1.5s ease-in-out;
-}
-
-    .skill-bar-fill {
-      height: 100%;
-      width: 0;
-      background: var(--accent);
-      border-radius: 20px;
-      transition: width 1.5s ease-in-out;
-      box-shadow:
-        0 2px 8px var(--accent-2),
-        0 0 10px var(--accent);
-    }
-
-    /* Experience timeline */
-    .timeline {
-      max-width: 700px;
-      margin: 0 auto;
-      position: relative;
-      padding-left: 30px;
-      border-left: 3px solid var(--accent);
-    }
-
-    .timeline-item {
-      position: relative;
-      margin-bottom: 2rem;
-      padding-left: 1rem;
-    }
-
-    .timeline-item:last-child {
-      margin-bottom: 0;
-    }
-
-    .timeline-item::before {
-      content: '';
-      position: absolute;
-      left: -12px;
-      top: 5px;
-      width: 20px;
-      height: 20px;
-      background: var(--accent);
-      border-radius: 50%;
-      box-shadow:
-        0 0 8px var(--accent),
-        0 0 15px var(--accent-2);
-      transition: background-color 0.3s ease;
-    }
-
-    .timeline-item:hover::before {
-      background: var(--accent-3);
-      box-shadow:
-        0 0 12px var(--accent-3),
-        0 0 25px var(--accent-3);
-    }
-
-    .timeline-item h3 {
-      font-size: 1.2rem;
-      color: var(--accent);
-      margin-bottom: 0.2rem;
-      text-shadow: 0 0 5px var(--accent-2);
-    }
-
-    .timeline-item time {
-      font-size: 0.9rem;
-      color: var(--muted);
-      font-style: italic;
-      display: block;
-      margin-bottom: 0.5rem;
-    }
-
-    /* Education & Languages & Interests */
-    ul {
-      max-width: 700px;
-      margin: 0 auto;
-      list-style-type: disc;
-      padding-left: 1.5rem;
-      color: var(--text);
-      font-size: 1.1rem;
-      text-shadow: 0 0 3px var(--bg-2);
-    }
-
-    ul li {
-      margin-bottom: 0.8rem;
-    }
-
-    /* Contact */
-    #contact {
-      text-align: center;
-      padding-bottom: 3rem;
-    }
-
-    #contact p {
-      font-size: 1.1rem;
-      margin-bottom: 0.5rem;
-      color: var(--text);
-      text-shadow: 0 0 3px var(--bg-2);
-    }
-
-    #contact a {
-      font-weight: 700;
-      font-size: 1.1rem;
-      margin: 0 0.8rem;
-      padding: 0.4rem 1rem;
-      border-radius: 20px;
-      background: var(--accent);
-      color: var(--btn-text-on-accent);
-      box-shadow:
-        0 0 12px var(--accent),
-        0 0 30px var(--accent-2);
-      transition: background-color 0.3s ease, box-shadow 0.3s ease;
-      display: inline-block;
-      text-shadow: none;
-    }
-
-    #contact a:hover {
-      background: var(--accent-2);
-      box-shadow:
-        0 0 16px var(--accent-2),
-        0 0 40px var(--accent-3);
-      color: var(--text);
-    }
-
-    /* Footer */
-    footer {
-      text-align: center;
-      padding: 1rem 0;
-      font-size: 0.9rem;
-      color: var(--muted);
-      background: var(--card);
-      box-shadow: 0 -2px 8px rgba(34, 211, 238, 0.2);
-      border-radius: 0 0 12px 12px;
-      margin-top: auto;
-      text-shadow: 0 0 3px var(--bg-2);
-    }
-
-    /* Responsive */
-    @media (max-width: 600px) {
-      nav {
-        flex-wrap: wrap;
-      }
-      nav a {
-        flex: 100%;
-        padding: 0.8rem 0;
-      }
-      .container {
-        margin: 1rem 1rem 3rem;
-      }
-    }
-  </style>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ParkSpot - مواقف السيارات</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #2c3e50;
+            --secondary: #3498db;
+            --accent: #e74c3c;
+            --light: #ecf0f1;
+            --dark: #2c3e50;
+            --success: #2ecc71;
+            --shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background-color: #f9f9f9;
+            color: #333;
+            line-height: 1.6;
+            transition: all 0.3s ease;
+        }
+        
+        body.rtl {
+            direction: rtl;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        header {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+            padding: 1rem 2rem;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: var(--shadow);
+        }
+        
+        .header-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 1.5rem;
+            font-weight: 700;
+        }
+        
+        .logo i {
+            color: var(--accent);
+        }
+        
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 1.5rem;
+        }
+        
+        nav a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            transition: all 0.3s ease;
+        }
+        
+        nav a:hover {
+            color: var(--accent);
+        }
+        
+        .language-switcher {
+            display: flex;
+            gap: 0.5rem;
+            margin-left: 2rem;
+        }
+        
+        .lang-btn {
+            background: rgba(255, 255, 255, 0.2);
+            color: white;
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            padding: 0.3rem 0.8rem;
+            border-radius: 4px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .lang-btn.active {
+            background: var(--accent);
+            border-color: var(--accent);
+        }
+        
+        .mobile-menu-btn {
+            display: none;
+            background: none;
+            border: none;
+            color: white;
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+        
+        .hero {
+            background: linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.6)), 
+                        url('https://images.unsplash.com/photo-1544620347-c4fd4a3d5957?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1200&q=80');
+            background-size: cover;
+            background-position: center;
+            color: white;
+            text-align: center;
+            padding: 5rem 1rem;
+        }
+        
+        .hero-content {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        
+        .hero h1 {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+        
+        .hero p {
+            font-size: 1.2rem;
+            margin-bottom: 2rem;
+        }
+        
+        .btn {
+            display: inline-block;
+            padding: 0.8rem 1.5rem;
+            background-color: var(--accent);
+            color: white;
+            border: none;
+            border-radius: 4px;
+            font-weight: 600;
+            text-decoration: none;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: var(--shadow);
+        }
+        
+        .btn:hover {
+            background-color: #c0392b;
+            transform: translateY(-3px);
+        }
+        
+        .btn-secondary {
+            background-color: var(--secondary);
+        }
+        
+        .btn-secondary:hover {
+            background-color: #2980b9;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem 1rem;
+        }
+        
+        .section-title {
+            text-align: center;
+            margin-bottom: 2rem;
+            color: var(--primary);
+            position: relative;
+        }
+        
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 4px;
+            background-color: var(--accent);
+        }
+        
+        .parking-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 2rem;
+        }
+        
+        .parking-card {
+            background-color: white;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            transition: transform 0.3s ease;
+        }
+        
+        .parking-card:hover {
+            transform: translateY(-5px);
+        }
+        
+        .card-image {
+            height: 180px;
+            background-color: #ddd;
+            background-size: cover;
+            background-position: center;
+        }
+        
+        .card-content {
+            padding: 1.5rem;
+        }
+        
+        .card-title {
+            font-size: 1.2rem;
+            margin-bottom: 0.5rem;
+            color: var(--primary);
+        }
+        
+        .card-location {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            color: #666;
+            margin-bottom: 0.5rem;
+        }
+        
+        .card-details {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 1rem;
+            color: #666;
+        }
+        
+        .card-price {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--accent);
+            margin-bottom: 1rem;
+        }
+        
+        .card-actions {
+            display: flex;
+            gap: 0.5rem;
+        }
+        
+        .card-actions .btn {
+            flex: 1;
+            text-align: center;
+            padding: 0.6rem 0;
+            font-size: 0.9rem;
+        }
+        
+        .sell-section {
+            background-color: var(--light);
+            padding: 4rem 1rem;
+            text-align: center;
+        }
+        
+        .sell-section p {
+            max-width: 600px;
+            margin: 0 auto 2rem;
+        }
+        
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.7);
+            z-index: 1000;
+            overflow-y: auto;
+            padding: 1rem;
+        }
+        
+        .modal-content {
+            background-color: white;
+            max-width: 600px;
+            margin: 2rem auto;
+            border-radius: 8px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+            animation: modalFade 0.3s;
+        }
+        
+        @keyframes modalFade {
+            from { opacity: 0; transform: translateY(-50px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .modal-header {
+            padding: 1.5rem;
+            background-color: var(--primary);
+            color: white;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-radius: 8px 8px 0 0;
+        }
+        
+        .modal-header h2 {
+            margin: 0;
+        }
+        
+        .close-modal {
+            background: none;
+            border: none;
+            color: white;
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+        
+        .form-container {
+            padding: 1.5rem;
+        }
+        
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 500;
+        }
+        
+        .form-control {
+            width: 100%;
+            padding: 0.8rem;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            font-size: 1rem;
+        }
+        
+        .form-row {
+            display: flex;
+            gap: 1rem;
+        }
+        
+        .form-row .form-group {
+            flex: 1;
+        }
+        
+        footer {
+            background-color: var(--dark);
+            color: white;
+            padding: 3rem 1rem;
+        }
+        
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+        }
+        
+        .footer-section h3 {
+            margin-bottom: 1rem;
+            color: var(--accent);
+        }
+        
+        .footer-section p {
+            margin-bottom: 1rem;
+        }
+        
+        .social-links {
+            display: flex;
+            gap: 1rem;
+        }
+        
+        .social-links a {
+            color: white;
+            font-size: 1.5rem;
+            transition: color 0.3s ease;
+        }
+        
+        .social-links a:hover {
+            color: var(--accent);
+        }
+        
+        .copyright {
+            text-align: center;
+            margin-top: 2rem;
+            padding-top: 1rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        /* Mobile Styles */
+        @media (max-width: 768px) {
+            .header-container {
+                flex-wrap: wrap;
+            }
+            
+            .mobile-menu-btn {
+                display: block;
+            }
+            
+            nav {
+                width: 100%;
+                margin-top: 1rem;
+                display: none;
+            }
+            
+            nav.active {
+                display: block;
+            }
+            
+            nav ul {
+                flex-direction: column;
+                gap: 0.5rem;
+            }
+            
+            .hero h1 {
+                font-size: 2rem;
+            }
+            
+            .hero p {
+                font-size: 1rem;
+            }
+            
+            .parking-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .form-row {
+                flex-direction: column;
+                gap: 0;
+            }
+            
+            .card-actions {
+                flex-direction: column;
+            }
+            
+            .language-switcher {
+                margin-left: 0;
+                margin-top: 1rem;
+                width: 100%;
+                justify-content: center;
+            }
+        }
+    </style>
 </head>
 <body>
-  <header>
-    <h1>Feras Saad</h1>
-    <p class="subtitle">Web Developer & Python Data Engineer</p>
-    <p class="link">
-      <a href="http://www.linkedin.com/in/ferassaad" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn Profile">Visit my LinkedIn</a>
-      
-    </p>
-  </header>
+    <!-- Header -->
+    <header>
+        <div class="header-container">
+            <div class="logo">
+                <i class="fas fa-parking"></i>
+                <span data-i18n="logo">ParkSpot</span>
+            </div>
+            <button class="mobile-menu-btn" id="mobileMenuBtn">
+                <i class="fas fa-bars"></i>
+            </button>
+            <nav id="mainNav">
+                <ul>
+                    <li><a href="#sell" data-i18n="nav.sell">Sell Your Spot</a></li>
+                    <li><a href="#contact" data-i18n="nav.contact">Contact</a></li>
+                </ul>
+                <div class="language-switcher">
+                    <button class="lang-btn active" id="langEn">EN</button>
+                    <button class="lang-btn" id="langAr">AR</button>
+                </div>
+            </nav>
+        </div>
+    </header>
 
-  <nav aria-label="Primary navigation">
-    
-    <a href="#skills">Skills</a>
-    <a href="#experience">Experience</a>
-    <a href="#education">Education</a>
-    <a href="#languages">Languages</a>
-    <a href="#interests">Interests</a>
-    <a href="#contact">Contact</a>
-  </nav>
-
-  <main class="container" role="main">
-    <section id="summary" tabindex="0">
-      <h2>Summary</h2>
-      <p>
-        Skilled in transforming raw data into actionable insights using tools like SQL, Excel, Python, and Tableau.
-        Strong background in statistical analysis, data visualization, and performance tracking.
-      </p>
-      <p>
-        I specialize in building Python-based data pipelines that transform messy web data into reliable, analysis-ready datasets.
-        Using Selenium, BeautifulSoup, NumPy, and Pandas, I scrape, clean, and structure data so analysts and BI teams can focus on insights instead of wrangling.
-      </p>
-      <p>
-        Experienced in web development including website design and development.
-        Passionate about creating efficient, user-friendly web applications and data-driven solutions.
-      </p>
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="hero-content">
+            <h1 data-i18n="hero.title">Find Your Perfect Parking Spot</h1>
+            <p data-i18n="hero.subtitle">Buy, sell, or rent premium parking spaces in prime locations across the city.</p>
+            <a href="#parking-spots" class="btn" data-i18n="hero.cta">Browse Available Spots</a>
+        </div>
     </section>
 
-    <section id="skills" tabindex="0">
-      <h2>Technical Skills</h2>
-      <section id="skills">
-  <h2>Skills</h2>
+    <!-- Parking Spots Section -->
+    <section class="container" id="parking-spots">
+        <h2 class="section-title" data-i18n="spots.title">Available Parking Spots</h2>
+        <div class="parking-grid" id="parkingGrid">
+            <!-- Parking spots will be dynamically added here -->
+        </div>
+    </section>
 
-  <div class="skill">
-    <span>Python</span>
-    <div class="bar"><div class="fill" style="width:90%"></div></div>
-  </div>
+    <!-- Sell Your Spot Section -->
+    <section class="sell-section" id="sell">
+        <div class="container">
+            <h2 class="section-title" data-i18n="sell.title">Sell Your Parking Spot</h2>
+            <p data-i18n="sell.description">Have a parking spot you're not using? List it on ParkSpot and earn extra income. Fill out our simple form and we'll help you connect with potential buyers.</p>
+            <button class="btn btn-secondary" id="openSellForm" data-i18n="sell.cta">List Your Spot</button>
+        </div>
+    </section>
 
-  <div class="skill">
-    <span>Selenium</span>
-    <div class="bar"><div class="fill" style="width:70%"></div></div>
-  </div>
-
-  <div class="skill">
-    <span>BeautifulSoup</span>
-    <div class="bar"><div class="fill" style="width:80%"></div></div>
-  </div>
-
-  <div class="skill">
-    <span>Pandas</span>
-    <div class="bar"><div class="fill" style="width:70%"></div></div>
-  </div>
-
-  <div class="skill">
-    <span>NumPy</span>
-    <div class="bar"><div class="fill" style="width:80%"></div></div>
-  </div>
-
-  <div class="skill">
-    <span>SQL</span>
-    <div class="bar"><div class="fill" style="width:40%"></div></div>
-  </div>
-
-  <div class="skill">
-    <span>Excel</span>
-    <div class="bar"><div class="fill" style="width:50%"></div></div>
-  </div>
-
-  <div class="skill">
-    <span>C++</span>
-    <div class="bar"><div class="fill" style="width:60%"></div></div>
-  </div>
-
-  <div class="skill">
-    <span>Website Development</span>
-    <div class="bar"><div class="fill" style="width:80%"></div></div>
+    <!-- Sell Form Modal -->
+    <div class="modal" id="sellModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 data-i18n="form.title">Sell Your Parking Spot</h2>
+                <button class="close-modal" id="closeModal">&times;</button>
+            </div>
+            <div class="form-container">
+                <form id="sellForm">
+                    <h3 data-i18n="form.contact">Contact Information</h3>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="name" data-i18n="form.name">Full Name</label>
+                            <input type="text" id="name" class="form-control" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="phone" data-i18n="form.phone">Phone Number</label>
+                            <input type="tel" id="phone" class="form-control" required>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="email" data-i18n="form.email">Email Address</label>
+                        <input type="email" id="email" class="form-control" required>
+                    </div>
+                    
+                    <h3 data-i18n="form.details">Parking Spot Details</h3>
+                    <div class="form-group">
+                        <label for="address" data-i18n="form.address">Building Address</label>
+                        <input type="text" id="address" class="form-control" required>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="measurements" data-i18n="form.measurements">Measurements (L x W)</label>
+                            <input type="text" id="measurements" class="form-control" placeholder="e.g., 10ft x 20ft" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="type" data-i18n="form.type">Parking Type</label>
+                            <select id="type" class="form-control" required>
+                                <option value="" data-i18n="form.selectType">Select type</option>
+                                <option value="indoor" data-i18n="form.indoor">Indoor</option>
+                                <option value="outdoor" data-i18n="form.outdoor">Outdoor</option>
+                                <option value="covered" data-i18n="form.covered">Covered</option>
+                                <option value="garage" data-i18n="form.garage">Garage</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="features" data-i18n="form.features">Special Features</label>
+                        <textarea id="features" class="form-control" rows="3" data-i18n="form.featuresPlaceholder" placeholder="Electric vehicle charging, security cameras, etc."></textarea>
+                    </div>
+                    
+                    <h3 data-i18n="form.pricing">Pricing</h3>
+                    <div class="form-group">
+                        <label for="price" data-i18n="form.price">Asking Price ($)</label>
+                        <input type="number" id="price" class="form-control" required>
+                    </div>
+                    
+                    <button type="submit" class="btn" style="width: 100%; margin-top: 1rem;" data-i18n="form.submit">Submit Listing</button>
+                </form>
+            </div>
+        </div>
     </div>
-  </div>
-</section>
 
+    <!-- Footer -->
+    <footer id="contact">
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3 data-i18n="footer.about">About ParkSpot</h3>
+                <p data-i18n="footer.description">We connect parking spot owners with buyers looking for convenient and secure parking solutions in urban areas.</p>
+                <div class="social-links">
+                    <a href="#"><i class="fab fa-facebook"></i></a>
+                    <a href="#"><i class="fab fa-twitter"></i></a>
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                    <a href="#"><i class="fab fa-linkedin"></i></a>
+                </div>
+            </div>
+            <div class="footer-section">
+                <h3 data-i18n="footer.contact">Contact Us</h3>
+                <p><i class="fas fa-envelope"></i> mohamedelhalfawy.me@gmail.com</p>
+                <p><i class="fas fa-phone"></i> 0 122 612 6058</p>
+                <p><i class="fas fa-map-marker-alt"></i> Cairo, Egypt</p>
+            </div>
+            <div class="footer-section">
+                <h3 data-i18n="footer.links">Quick Links</h3>
+                <p><a href="#parking-spots" data-i18n="footer.browse">Browse Spots</a></p>
+                <p><a href="#sell" data-i18n="footer.sell">Sell Your Spot</a></p>
+                <p><a href="#contact" data-i18n="footer.contact">Contact</a></p>
+            </div>
+        </div>
+        <div class="copyright">
+            <p>&copy; 2023 ParkSpot. <span data-i18n="footer.rights">All rights reserved.</span></p>
+        </div>
+    </footer>
 
-    <section id="experience" tabindex="0">
-      <h2>Experience</h2>
-      <div class="timeline" aria-label="Work experience timeline">
-        <article class="timeline-item" tabindex="0">
-          <h3>Data Science Trainee - Digital Egypt Pioneers Initiative (DEPI)</h3>
-          <time datetime="2025-06">June 2025 - August 2025</time>
-          <p>Hands-on training in data science, focusing on Python libraries and data pipeline development.</p>
-        </article>
-        <article class="timeline-item" tabindex="0">
-          <h3>Agent - Skyline BPO (Solar Account)</h3>
-          <time datetime="2025-06">June 2025 - August 2025</time>
-          <p>Handled customer interactions and helped qualify leads for solar energy solutions.</p>
-        </article>
-        <article class="timeline-item" tabindex="0">
-          <h3>Intern Programmer - Vortex Company</h3>
-          <time datetime="2022-09">September 2022
-             
+    <script>
+        // Translation data
+        const translations = {
+            en: {
+                "logo": "ParkSpot",
+                "nav.sell": "Sell Your Spot",
+                "nav.contact": "Contact",
+                "hero.title": "Find Your Perfect Parking Spot",
+                "hero.subtitle": "Buy, sell, or rent premium parking spaces in prime locations across the city.",
+                "hero.cta": "Browse Available Spots",
+                "spots.title": "Available Parking Spots",
+                "sell.title": "Sell Your Parking Spot",
+                "sell.description": "Have a parking spot you're not using? List it on ParkSpot and earn extra income. Fill out our simple form and we'll help you connect with potential buyers.",
+                "sell.cta": "List Your Spot",
+                "form.title": "Sell Your Parking Spot",
+                "form.contact": "Contact Information",
+                "form.name": "Full Name",
+                "form.phone": "Phone Number",
+                "form.email": "Email Address",
+                "form.details": "Parking Spot Details",
+                "form.address": "Building Address",
+                "form.measurements": "Measurements (L x W)",
+                "form.type": "Parking Type",
+                "form.selectType": "Select type",
+                "form.indoor": "Indoor",
+                "form.outdoor": "Outdoor",
+                "form.covered": "Covered",
+                "form.garage": "Garage",
+                "form.features": "Special Features",
+                "form.featuresPlaceholder": "Electric vehicle charging, security cameras, etc.",
+                "form.pricing": "Pricing",
+                "form.price": "Asking Price ($)",
+                "form.submit": "Submit Listing",
+                "footer.about": "About ParkSpot",
+                "footer.description": "We connect parking spot owners with buyers looking for convenient and secure parking solutions in urban areas.",
+                "footer.contact": "Contact Us",
+                "footer.links": "Quick Links",
+                "footer.browse": "Browse Spots",
+                "footer.sell": "Sell Your Spot",
+                "footer.contact": "Contact",
+                "footer.rights": "All rights reserved.",
+                "card.email": "Email",
+                "card.call": "Call",
+                "card.location": "Location",
+                "card.size": "Size",
+                "card.type": "Type"
+            },
+            ar: {
+                "logo": "بارك سبوت",
+                "nav.sell": "بيع موقفك",
+                "nav.contact": "اتصل بنا",
+                "hero.title": "ابحث عن موقف السيارات المثالي",
+                "hero.subtitle": "اشترِ أو بع أو استأجر مساحات وقوف سيارات متميزة في مواقع رئيسية في جميع أنحاء المدينة.",
+                "hero.cta": "استعرض المواقف المتاحة",
+                "spots.title": "مواقف السيارات المتاحة",
+                "sell.title": "بيع موقف سياراتك",
+                "sell.description": "هل لديك موقف سيارات لا تستخدمه؟ قم بإدراجه على بارك سبوت وكسب دخل إضافي. املأ نموذجنا البسيط وسنساعدك في التواصل مع المشترين المحتملين.",
+                "sell.cta": "قائمة بموقعك",
+                "form.title": "بيع موقف سياراتك",
+                "form.contact": "معلومات الاتصال",
+                "form.name": "الاسم الكامل",
+                "form.phone": "رقم الهاتف",
+                "form.email": "البريد الإلكتروني",
+                "form.details": "تفاصيل موقف السيارات",
+                "form.address": "عنوان المبنى",
+                "form.measurements": "القياسات (الطول × العرض)",
+                "form.type": "نوع الوقوف",
+                "form.selectType": "اختر النوع",
+                "form.indoor": "داخلي",
+                "form.outdoor": "خارجي",
+                "form.covered": "مغطى",
+                "form.garage": "كراج",
+                "form.features": "مميزات خاصة",
+                "form.featuresPlaceholder": "شحن المركبات الكهربائية، كاميرات المراقبة، إلخ.",
+                "form.pricing": "التسعير",
+                "form.price": "سعر الطلب ($)",
+                "form.submit": "إرسال القائمة",
+                "footer.about": "حول بارك سبوت",
+                "footer.description": "نحن نربط أصحاب مواقف السيارات بالمشترين الذين يبحثون عن حلول وقوف سيارات مريحة وآمنة في المناطق الحضرية.",
+                "footer.contact": "اتصل بنا",
+                "footer.links": "روابط سريعة",
+                "footer.browse": "استعرض المواقف",
+                "footer.sell": "بيع موقفك",
+                "footer.contact": "اتصل بنا",
+                "footer.rights": "جميع الحقوق محفوظة.",
+                "card.email": "بريد إلكتروني",
+                "card.call": "اتصال",
+                "card.location": "الموقع",
+                "card.size": "الحجم",
+                "card.type": "النوع"
+            }
+        };
 
-    <section id="education" tabindex="0">
-      <h2>Education</h2>
-      <ul>
-        <li><strong>Egypt Japan University of Science & Technology</strong> - Computer Science Degree</li>
-        <li><strong>Modern American School</strong> - American Diploma, GPA 3.7</li>
-        <li><strong>International Leadership of Texas</strong> - Academic achievement record (State of Texas), 9th grade, 3rd year (June 2022)</li>
-      </ul>
-    </section>
+        // Sample parking spot data
+        const parkingSpots = [
+            {
+                id: 1,
+                title: "Downtown Covered Spot",
+                location: "123 Main St, Downtown",
+                measurements: "10ft x 20ft",
+                price: 25000,
+                type: "Covered",
+                image: "https://images.unsplash.com/photo-1551524164-6ca5e3aa1c04?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=500&q=80"
+            },
+            {
+                id: 2,
+                title: "Secure Indoor Garage",
+                location: "456 Park Ave, Midtown",
+                measurements: "12ft x 22ft",
+                price: 35000,
+                type: "Indoor",
+                image: "https://images.unsplash.com/photo-1577702312364-32a0332c79c9?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=500&q=80"
+            },
+            {
+                id: 3,
+                title: "Residential Outdoor Space",
+                location: "789 Oak St, Uptown",
+                measurements: "9ft x 18ft",
+                price: 18000,
+                type: "Outdoor",
+                image: "https://images.unsplash.com/photo-1597074861856-8b7e37d7836c?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=500&q=80"
+            },
+            {
+                id: 4,
+                title: "Commercial Building Spot",
+                location: "321 Business Blvd, Financial District",
+                measurements: "11ft x 21ft",
+                price: 42000,
+                type: "Indoor",
+                image: "https://images.unsplash.com/photo-1579537459921-5150c5d8c5a4?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=500&q=80"
+            },
+            {
+                id: 5,
+                title: "Apartment Complex Garage",
+                location: "654 Residence Rd, Westside",
+                measurements: "10ft x 19ft",
+                price: 28000,
+                type: "Garage",
+                image: "https://images.unsplash.com/photo-1600590719201-42857f6e15e6?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=500&q=80"
+            },
+            {
+                id: 6,
+                title: "Shopping Center Parking",
+                location: "987 Mall Ave, Eastside",
+                measurements: "12ft x 24ft",
+                price: 32000,
+                type: "Outdoor",
+                image: "https://images.unsplash.com/photo-1584792828080-8d708a883861?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=500&q=80"
+            },
+            {
+                id: 7,
+                title: "Office Building Space",
+                location: "147 Corporate Ln, Business Park",
+                measurements: "10ft x 20ft",
+                price: 38000,
+                type: "Covered",
+                image: "https://images.unsplash.com/photo-1558618666-fcd25856cd25?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=500&q=80"
+            },
+            {
+                id: 8,
+                title: "Condominium Parking",
+                location: "258 Luxury Ave, Waterfront",
+                measurements: "11ft x 21ft",
+                price: 45000,
+                type: "Indoor",
+                image: "https://images.unsplash.com/photo-1600590719201-42857f6e15e6?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=500&q=80"
+            }
+        ];
 
-    <section id="languages" tabindex="0">
-      <h2>Languages</h2>
-      <ul>
-        <li>English (Professional)</li>
-        <li>Arabic (Native)</li>
-        <li>Japanese (Basic - Katakana A1)</li>
-      </ul>
-    </section>
+        // DOM Elements
+        const parkingGrid = document.getElementById('parkingGrid');
+        const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+        const mainNav = document.getElementById('mainNav');
+        const openSellFormBtn = document.getElementById('openSellForm');
+        const closeModalBtn = document.getElementById('closeModal');
+        const sellModal = document.getElementById('sellModal');
+        const sellForm = document.getElementById('sellForm');
+        const langEnBtn = document.getElementById('langEn');
+        const langArBtn = document.getElementById('langAr');
+        const body = document.body;
 
-    <section id="interests" tabindex="0">
-      <h2>Interests</h2>
-      <p>Reading, Writing, Coding</p>
-    </section>
+        // Current language
+        let currentLang = 'en';
 
-    <section id="contact" tabindex="0">
-      <h2>Contact</h2>
-      <p>Alexandria, Egypt</p>
-      <p>
-        <a href="mailto:ferassaad299@gmail.com" aria-label="Send email to Feras Saad">your.email@example.com</a>
-        <a href="http://www.linkedin.com/in/ferassaad" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn Profile">LinkedIn
+        // Initialize the page
+        document.addEventListener('DOMContentLoaded', function() {
+            renderParkingSpots();
+            setupEventListeners();
+        });
+
+        // Render parking spots
+        function renderParkingSpots() {
+            parkingGrid.innerHTML = '';
+            
+            parkingSpots.forEach(spot => {
+                const card = document.createElement('div');
+                card.className = 'parking-card';
+                
+                card.innerHTML = `
+                    <div class="card-image" style="background-image: url('${spot.image}')"></div>
+                    <div class="card-content">
+                        <h3 class="card-title">${spot.title}</h3>
+                        <div class="card-location">
+                            <i class="fas fa-map-marker-alt"></i>
+                            <span>${spot.location}</span>
+                        </div>
+                        <div class="card-details">
+                            <span><i class="fas fa-ruler-combined"></i> ${spot.measurements}</span>
+                            <span><i class="fas fa-tag"></i> ${spot.type}</span>
+                        </div>
+                        <div class="card-price">$${spot.price.toLocaleString()}</div>
+                        <div class="card-actions">
+                            <a href="mailto:mohamedelhalfawy.me@gmail.com?subject=Inquiry about ${spot.title}&body=Hello, I'm interested in the parking spot at ${spot.location}. Please provide more details." class="btn">
+                                <i class="fas fa-envelope"></i> <span data-i18n="card.email">Email</span>
+                            </a>
+                            <a href="tel:01226126058" class="btn btn-secondary">
+                                <i class="fas fa-phone"></i> <span data-i18n="card.call">Call</span>
+                            </a>
+                        </div>
+                    </div>
+                `;
+                
+                parkingGrid.appendChild(card);
+            });
+            
+            // Update translations for newly added elements
+            updateTranslations();
+        }
+
+        // Setup event listeners
+        function setupEventListeners() {
+            // Mobile menu toggle
+            mobileMenuBtn.addEventListener('click', function() {
+                mainNav.classList.toggle('active');
+            });
+            
+            // Modal open/close
+            openSellFormBtn.addEventListener('click', function() {
+                sellModal.style.display = 'block';
+                document.body.style.overflow = 'hidden';
+            });
+            
+            closeModalBtn.addEventListener('click', function() {
+                sellModal.style.display = 'none';
+                document.body.style.overflow = 'auto';
+            });
+            
+            // Close modal when clicking outside
+            window.addEventListener('click', function(event) {
+                if (event.target === sellModal) {
+                    sellModal.style.display = 'none';
+                    document.body.style.overflow = 'auto';
+                }
+            });
+            
+            // Form submission
+            sellForm.addEventListener('submit', function(e) {
+                e.preventDefault();
+                
+                // Get form data
+                const formData = {
+                    name: document.getElementById('name').value,
+                    phone: document.getElementById('phone').value,
+                    email: document.getElementById('email').value,
+                    address: document.getElementById('address').value,
+                    measurements: document.getElementById('measurements').value,
+                    type: document.getElementById('type').value,
+                    features: document.getElementById('features').value,
+                    price: document.getElementById('price').value
+                };
+                
+                // Create email body
+                const emailBody = `
+Name: ${formData.name}
+Phone: ${formData.phone}
+Email: ${formData.email}
+
+Parking Spot Details:
+Address: ${formData.address}
+Measurements: ${formData.measurements}
+Type: ${formData.type}
+Features: ${formData.features}
+Asking Price: $${formData.price}
+                `;
+                
+                // Send email (using mailto as a fallback)
+                const email = 'mohamedelhalfawy.me@gmail.com,ferassad299@gmail.com';
+                const subject = 'New Parking Spot Listing';
+                
+                window.location.href = `mailto:${email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(emailBody)}`;
+                
+                // Show success message
+                alert(currentLang === 'en' ? 'Thank you for your submission! We will contact you shortly.' : 'شكرًا لتقديمك! سوف نتصل بك قريبًا.');
+                
+                // Reset form and close modal
+                sellForm.reset();
+                sellModal.style.display = 'none';
+                document.body.style.overflow = 'auto';
+            });
+            
+            // Language switcher
+            langEnBtn.addEventListener('click', function() {
+                if (currentLang !== 'en') {
+                    currentLang = 'en';
+                    updateLanguage();
+                }
+            });
+            
+            langArBtn.addEventListener('click', function() {
+                if (currentLang !== 'ar') {
+                    currentLang = 'ar';
+                    updateLanguage();
+                }
+            });
+            
+            // Smooth scrolling for anchor links
+            document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+                anchor.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    
+                    const targetId = this.getAttribute('href');
+                    if (targetId === '#') return;
+                    
+                    const targetElement = document.querySelector(targetId);
+                    if (targetElement) {
+                        window.scrollTo({
+                            top: targetElement.offsetTop - 80,
+                            behavior: 'smooth'
+                        });
+                        
+                        // Close mobile menu if open
+                        mainNav.classList.remove('active');
+                    }
+                });
+            });
+        }
+
+        // Update language
+        function updateLanguage() {
+            // Update active language button
+            langEnBtn.classList.toggle('active', currentLang === 'en');
+            langArBtn.classList.toggle('active', currentLang === 'ar');
+            
+            // Update body direction
+            body.classList.toggle('rtl', currentLang === 'ar');
+            
+            // Update all translations
+            updateTranslations();
+        }
+
+        // Update translations
+        function updateTranslations() {
+            document.querySelectorAll('[data-i18n]').forEach(element => {
+                const key = element.getAttribute('data-i18n');
+                if (translations[currentLang][key]) {
+                    if (element.tagName === 'INPUT' || element.tagName === 'TEXTAREA') {
+                        element.setAttribute('placeholder', translations[currentLang][key]);
+                    } else {
+                        element.textContent = translations[currentLang][key];
+                    }
+                }
+            });
+        }
+    </script>
+</body>
+</html>
